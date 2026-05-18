@@ -4,7 +4,8 @@
   "description": "Backend for Smart Disaster Rescue Planner",
   "main": "server.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "dev": "node dev-server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
