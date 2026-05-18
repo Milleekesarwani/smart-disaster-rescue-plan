@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python Virtual Environments & Caches
+venv/
+**/venv/
+.pytest_cache/
+**/.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Flutter & Dart
+.dart_tool/
+**/ .dart_tool/
+build/
+**/build/
+.packages
+.pub-cache/
+.pub/
+
+# System & OS Files
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env

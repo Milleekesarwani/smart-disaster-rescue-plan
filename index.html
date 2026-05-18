@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Command - Smart Disaster Rescue Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>Aegis Command</h2>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">RESPONSE PIPELINE</div>
+                <nav id="sidebar-nav">
+                    <a href="#" class="nav-item active" data-target="command-center">
+                        <span class="icon grid-icon"></span> Command Center
+                    </a>
+                    <a href="#" class="nav-item" data-target="multi-disaster">
+                        <span class="icon data-icon"></span> Multi-Disaster Data
+                    </a>
+                    <a href="#" class="nav-item" data-target="tactical-heatmaps">
+                        <span class="icon heatmap-icon"></span> Tactical Heatmaps
+                    </a>
+                    <a href="#" class="nav-item" data-target="drone-monitoring">
+                        <span class="icon drone-icon"></span> Drone Monitoring
+                    </a>
+                    <a href="#" class="nav-item" data-target="rescue-coordination">
+                        <span class="icon people-icon"></span> Rescue Coordination
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">INFRASTRUCTURE</div>
+                <div class="status-item">
+                    <span class="icon offline-icon"></span> Offline Mesh
+                    <span class="status-dot green"></span>
+                </div>
+                <div class="status-item">
+                    <span class="icon sos-icon"></span> SOS Network
+                    <span class="status-dot green"></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Command Center View -->
+            <section id="command-center" class="view-section active">
+                <div class="view-header">
+                    <h1>Command Center Overview</h1>
+                    <button class="btn btn-danger">Broadcast Voice Guidance</button>
+                </div>
+                
+                <div class="kpi-grid">
+                    <div class="card kpi-card kpi-danger">
+                        <div class="kpi-card-header">
+                            <div class="kpi-icon"></div>
+                            <div>
+                                <div class="kpi-value">24</div>
+                                <div class="kpi-label">Active SOS Signals</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card kpi-card kpi-muted">
+                        <div class="kpi-card-header">
+                            <div class="kpi-icon"></div>
+                            <div>
+                                <div class="kpi-value">3</div>
+                                <div class="kpi-label">High-Risk AI Alerts</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card kpi-card kpi-success">
+                        <div class="kpi-card-header">
+                            <div class="kpi-icon"></div>
+                            <div>
+                                <div class="kpi-value">156</div>
+                                <div class="kpi-label">Active Rescue Units</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card kpi-card kpi-warning">
+                        <div class="kpi-card-header">
+                            <div class="kpi-icon"></div>
+                            <div>
+                                <div class="kpi-value">12</div>
+                                <div class="kpi-label">Drones Airborne</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Live Heatmap & Offline Navigation System</div>
+                        </div>
+                        <div class="map-placeholder" style="height: 300px; background-color: #1e293b; border-radius: 8px; position: relative;">
+                             <!-- Placeholder for Map -->
+                             <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                                 <div style="width: 32px; height: 32px; background: white; border-radius: 6px;"></div>
+                                 <div style="width: 32px; height: 32px; background: var(--primary); border-radius: 6px;"></div>
+                                 <div style="width: 32px; height: 32px; background: white; border-radius: 6px;"></div>
+                             </div>
+                        </div>
+                    </div>
+                    <div class="flex-column" style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Live Drone Monitoring</div>
+                                <span style="color: var(--danger); font-size: 0.75rem; font-weight: 700; background: var(--danger-bg); padding: 2px 6px; border-radius: 4px;">LIVE</span>
+                            </div>
+                            <div class="drone-placeholder" style="height: 160px; background-color: #334155; border-radius: 8px; margin-bottom: 16px;"></div>
+                            <div class="card-title" style="margin-bottom: 12px;">AI Emergency Assistance</div>
+                            <div style="background-color: var(--danger-bg); border: 1px solid #fecaca; border-radius: 8px; padding: 12px;">
+                                <div style="color: var(--danger); font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Heat Signature Detected</div>
+                                <div style="color: var(--danger); font-size: 0.8rem;">Possible survivors found in Sector 7 collapsed structure.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">AI Danger Prediction</div>
+                        </div>
+                        <div class="progress-item" style="margin-bottom: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600;">
+                                <span>Flood Risk (Sector 9)</span>
+                                <span style="color: var(--danger);">92%</span>
+                            </div>
+                            <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="height: 100%; width: 92%; background: var(--danger);"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item" style="margin-bottom: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600;">
+                                <span>Fire Spreading (North)</span>
+                                <span style="color: var(--warning);">65%</span>
+                            </div>
+                            <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="height: 100%; width: 65%; background: var(--warning);"></div>
+                            </div>
+                        </div>
+                        <a href="#" style="color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 500;">View AI Forecast Report &rarr;</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Crowd Reporting & SOS</div>
+                        </div>
+                        <div class="alert-list" style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="display: flex; gap: 12px; align-items: flex-start;">
+                                <span style="background: var(--warning-bg); color: var(--warning); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">RPT</span>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 0.85rem; color: var(--text-main);">Bridge blocked by debris</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Reported by 12 citizens • 5m ago</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 12px; align-items: flex-start;">
+                                <span style="background: var(--danger-bg); color: var(--danger); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">SOS</span>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 0.85rem; color: var(--text-main);">Trapped in building</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Location: 45.2, -122.1 • 1m ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Rescue Coordination</div>
+                        </div>
+                        <div class="unit-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+                                <div style="display: flex; align-items: center; gap: 8px; font-weight: 500;">
+                                    <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--success);"></span> Unit Alpha (Medics)
+                                </div>
+                                <span style="color: var(--text-muted);">Arriving in 5m</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+                                <div style="display: flex; align-items: center; gap: 8px; font-weight: 500;">
+                                    <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--warning);"></span> Unit Bravo (Heavy)
+                                </div>
+                                <span style="color: var(--text-muted);">En route</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+                                <div style="display: flex; align-items: center; gap: 8px; font-weight: 500;">
+                                    <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--danger);"></span> Unit Charlie (Water)
+                                </div>
+                                <span style="color: var(--danger);">Delayed</span>
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; border: 1px solid var(--border); background: white; color: var(--text-main);">Dispatch New Unit</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multi-Disaster Data View -->
+            <section id="multi-disaster" class="view-section">
+                <div class="view-header">
+                    <h1>Multi-Agency Rescue Coordination</h1>
+                    <span class="last-updated">Last updated: Just now</span>
+                </div>
+                
+                <div class="kpi-grid">
+                    <div class="card" style="border-top: 3px solid var(--danger);">
+                        <div class="kpi-label" style="margin-bottom: 8px;">Citizen SOS Alerts</div>
+                        <div class="kpi-value" style="color: var(--danger);">342</div>
+                    </div>
+                    <div class="card" style="border-top: 3px solid var(--primary);">
+                        <div class="kpi-label" style="margin-bottom: 8px;">Active Rescue Teams</div>
+                        <div class="kpi-value" style="color: var(--primary);">48</div>
+                    </div>
+                    <div class="card" style="border-top: 3px solid var(--warning);">
+                        <div class="kpi-label" style="margin-bottom: 8px;">Gov. Directives Issued</div>
+                        <div class="kpi-value" style="color: var(--warning);">12</div>
+                    </div>
+                    <div class="card" style="border-top: 3px solid var(--success);">
+                        <div class="kpi-label" style="margin-bottom: 8px;">Citizens Evacuated</div>
+                        <div class="kpi-value" style="color: var(--success);">1,204</div>
+                    </div>
+                </div>
+
+                <div class="main-grid" style="grid-template-columns: 1.5fr 1fr;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">AI Multi-Disaster Forecaster</div>
+                            <span style="color: var(--text-muted);">↗</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                            <!-- Earthquake -->
+                            <div>
+                                <div style="display: flex; gap: 12px; margin-bottom: 8px;">
+                                    <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--danger-bg); color: var(--danger); display: flex; align-items: center; justify-content: center;">~</div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem;">
+                                            <span>Earthquake Aftershocks</span>
+                                            <span style="color: var(--danger);">89%</span>
+                                        </div>
+                                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                                            <div style="height: 100%; width: 89%; background: var(--danger);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); margin-left: 44px;">High risk in urban centers. Halt structural rescue.</div>
+                            </div>
+                            <!-- Cyclone -->
+                            <div>
+                                <div style="display: flex; gap: 12px; margin-bottom: 8px;">
+                                    <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--warning-bg); color: var(--warning); display: flex; align-items: center; justify-content: center;">@</div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem;">
+                                            <span>Cyclone Trajectory</span>
+                                            <span style="color: var(--warning);">75%</span>
+                                        </div>
+                                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                                            <div style="height: 100%; width: 75%; background: var(--warning);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); margin-left: 44px;">Approaching coastal zones. Gov evac order active.</div>
+                            </div>
+                            <!-- Wildfire -->
+                            <div>
+                                <div style="display: flex; gap: 12px; margin-bottom: 8px;">
+                                    <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--danger-bg); color: var(--danger); display: flex; align-items: center; justify-content: center;">^</div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem;">
+                                            <span>Wildfire Spread</span>
+                                            <span style="color: var(--danger);">94%</span>
+                                        </div>
+                                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                                            <div style="height: 100%; width: 94%; background: var(--danger);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); margin-left: 44px;">Sector 4 forests. Dispatching aerial water drops.</div>
+                            </div>
+                            <!-- Landslide -->
+                            <div>
+                                <div style="display: flex; gap: 12px; margin-bottom: 8px;">
+                                    <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--warning-bg); color: var(--warning); display: flex; align-items: center; justify-content: center;">/\</div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem;">
+                                            <span>Landslide Warning</span>
+                                            <span style="color: var(--warning);">62%</span>
+                                        </div>
+                                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                                            <div style="height: 100%; width: 62%; background: var(--warning);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); margin-left: 44px;">Triggered by recent floods in Valley routes.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Multi-Agency Coordination</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">
+                                    <span style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--text-muted);">👥</span> Citizen App Network</span>
+                                    <span style="color: var(--success);">98% Online</span>
+                                </div>
+                                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                                    <div style="height: 100%; width: 98%; background: var(--success);"></div>
+                                </div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">Mesh network maintaining connectivity</div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">
+                                    <span style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--text-muted);">🚑</span> Rescue Team Capacity</span>
+                                    <span style="color: var(--warning);">85% Deployed</span>
+                                </div>
+                                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                                    <div style="height: 100%; width: 85%; background: var(--warning);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">
+                                    <span style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--text-muted);">📦</span> Gov Relief Supplies</span>
+                                    <span style="color: var(--danger);">40% Remaining</span>
+                                </div>
+                                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                                    <div style="height: 100%; width: 40%; background: var(--danger);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-grid" style="grid-template-columns: 1.5fr 1fr;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Real-Time Citizen & Rescue Reports</div>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                            <thead>
+                                <tr style="color: var(--text-muted); border-bottom: 1px solid var(--border);">
+                                    <th style="padding: 12px 8px; font-weight: 500;">Source</th>
+                                    <th style="padding: 12px 8px; font-weight: 500;">Disaster Type</th>
+                                    <th style="padding: 12px 8px; font-weight: 500;">Incident</th>
+                                    <th style="padding: 12px 8px; font-weight: 500; text-align: right;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 12px 8px;"><span style="background: var(--primary-light); color: var(--primary); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Rescue Team</span></td>
+                                    <td style="padding: 12px 8px;">Earthquake</td>
+                                    <td style="padding: 12px 8px; font-weight: 500;">Building collapse, multiple trapped</td>
+                                    <td style="padding: 12px 8px; text-align: right;"><span style="background: var(--danger-bg); color: var(--danger); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Critical</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 12px 8px;"><span style="background: var(--warning-bg); color: var(--warning); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Citizen App</span></td>
+                                    <td style="padding: 12px 8px;">Landslide</td>
+                                    <td style="padding: 12px 8px; font-weight: 500;">Route 4 blocked by mud</td>
+                                    <td style="padding: 12px 8px; text-align: right;"><span style="background: var(--warning-bg); color: var(--warning); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Verifying</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 12px 8px;"><span style="background: var(--success-bg); color: var(--success); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Gov Authority</span></td>
+                                    <td style="padding: 12px 8px;">Cyclone</td>
+                                    <td style="padding: 12px 8px; font-weight: 500;">Coastal shelter opened</td>
+                                    <td style="padding: 12px 8px; text-align: right;"><span style="background: var(--success-bg); color: var(--success); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px 8px;"><span style="background: var(--warning-bg); color: var(--warning); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Citizen</span></td>
+                                    <td style="padding: 12px 8px;">Flood</td>
+                                    <td style="padding: 12px 8px; font-weight: 500;">Water levels rising rapidly</td>
+                                    <td style="padding: 12px 8px; text-align: right;"><span style="background: var(--danger-bg); color: var(--danger); padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Evacuating</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="card">
+                            <div class="card-header" style="margin-bottom: 8px;">
+                                <div class="card-title">Offline GPS & Maps</div>
+                                <span style="background: var(--success-bg); color: var(--success); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;">SYNCED</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: flex; align-items: center; justify-content: center;">
+                                    <!-- Icon placeholder -->
+                                    <span style="font-size: 1.2rem;">📍</span>
+                                </div>
+                                <div>
+                                    <div style="font-size: 1.5rem; font-weight: 700;">12,450</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Active GPS Mesh Nodes</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 8px;">
+                                <span style="color: var(--text-muted);">Citizen Offline Devices</span>
+                                <span>11,200</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 16px;">
+                                <span style="color: var(--text-muted);">Rescue Unit Transponders</span>
+                                <span>1,250</span>
+                            </div>
+                            <div style="background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 0.75rem; color: var(--text-muted); display: flex; gap: 8px;">
+                                <span>ℹ️</span> Map data and routing paths are functioning offline via local mesh network. Accuracy: ~3 meters.
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Immediate Actions</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <button class="btn btn-danger" style="display: flex; justify-content: space-between; align-items: center; text-align: left;">
+                                    Broadcast Evac to Citizens <span>((•))</span>
+                                </button>
+                                <button class="btn" style="border: 1px solid var(--border); background: white; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; text-align: left;">
+                                    Reroute Rescue Teams <span>📍</span>
+                                </button>
+                                <button class="btn" style="border: 1px solid var(--border); background: white; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; text-align: left;">
+                                    Request Gov Aid Drop <span>📦</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rescue Coordination View -->
+            <section id="rescue-coordination" class="view-section">
+                <div class="view-header">
+                    <h1>Rescue Coordination Center</h1>
+                    <button class="btn btn-primary">+ Dispatch New Team</button>
+                </div>
+                
+                <div class="main-grid" style="grid-template-columns: 2fr 1fr;">
+                    <!-- Left Column -->
+                    <div class="card" style="padding: 0;">
+                        <div class="card-header" style="padding: 20px 20px 0 20px;">
+                            <div class="card-title">Active Field Units</div>
+                        </div>
+                        <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+                            <!-- Unit 1 -->
+                            <div style="display: flex; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: 8px;">
+                                <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); margin-right: 16px;"></div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 0.95rem;">Alpha-Medic <span style="font-weight: 400; color: var(--text-muted); font-size: 0.8rem;">(Medical)</span></div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Sector 4 (Collapse)</div>
+                                </div>
+                                <div style="color: var(--success); font-weight: 600; font-size: 0.85rem; margin-right: 24px;">On Scene</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <!-- Unit 2 -->
+                            <div style="display: flex; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: 8px;">
+                                <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); margin-right: 16px;"></div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 0.95rem;">Bravo-Heavy <span style="font-weight: 400; color: var(--text-muted); font-size: 0.8rem;">(Engineering)</span></div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Bridge 9</div>
+                                </div>
+                                <div style="color: var(--warning); font-weight: 600; font-size: 0.85rem; margin-right: 24px;">En Route</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <!-- Unit 3 -->
+                            <div style="display: flex; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: 8px;">
+                                <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); margin-right: 16px;"></div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 0.95rem;">Charlie-Water <span style="font-weight: 400; color: var(--text-muted); font-size: 0.8rem;">(Evac)</span></div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Safe Zone A</div>
+                                </div>
+                                <div style="color: var(--primary); font-weight: 600; font-size: 0.85rem; margin-right: 24px;">Staged</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <!-- Unit 4 -->
+                            <div style="display: flex; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: 8px;">
+                                <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); margin-right: 16px;"></div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 0.95rem;">Delta-Search <span style="font-weight: 400; color: var(--text-muted); font-size: 0.8rem;">(K9 / Search)</span></div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Sector 2 (Fire)</div>
+                                </div>
+                                <div style="color: var(--danger); font-weight: 600; font-size: 0.85rem; margin-right: 24px;">Critical</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                    <div style="width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Voice Guidance System</div>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 24px;">
+                                <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary-light); margin: 0 auto 16px auto;"></div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Mass Public Broadcast</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Transmit instructions to all citizen mobile apps and public PA systems in selected zones.</p>
+                            </div>
+                            <div style="margin-bottom: 24px;">
+                                <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;">Select Target Zones</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    <span style="background: var(--primary); color: white; padding: 6px 12px; border-radius: 16px; font-size: 0.75rem; cursor: pointer;">Sector 1</span>
+                                    <span style="background: var(--primary); color: white; padding: 6px 12px; border-radius: 16px; font-size: 0.75rem; cursor: pointer;">Sector 2</span>
+                                    <span style="border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 16px; font-size: 0.75rem; cursor: pointer;">Sector 3</span>
+                                    <span style="border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 16px; font-size: 0.75rem; cursor: pointer;">Sector 4</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">Start Live Broadcast</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Crowd Reports Feed</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                                    <span style="background: var(--warning-bg); color: var(--warning); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Road</span>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 0.9rem;">Main Ave flooded</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);">32 citizens reported • Just now</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                                    <span style="background: var(--danger-bg); color: var(--danger); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Fire</span>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 0.9rem;">Warehouse fire spreading</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);">8 citizens reported • 4m ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
